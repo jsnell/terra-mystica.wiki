@@ -1,0 +1,65 @@
+This is not a step-by-step guide, but should shed some light along the way. `fast_cgi` doesn't work with Apache 2.4, and PCRE2 doesn't work with Apache 2.2. So it's Apache 2.2 & PCRE1. 
+
+###Software & versions: 
+
+* Postgres (9+ works)
+* PCRE 8.37 <http://www.pcre.org/>
+* Apache 2.2
+* FastCGI 2.4.6 <http://fossies.org/linux/www/apache_httpd_modules/mod_fastcgi-2.4.6.tar.bz2> 
+  * This was harder to find than the others, and the link is 3rd party, so if anyone has a canonical link, please add here.
+* Perl (I'm using 5.20.2)
+* cpan (realistically)
+* The following perl modules:
+  * `Bytes::Random::Secure CGI::PSGI Clone Crypt::Blowfish Crypt::CBC Crypt::Eksblowfish::Bcrypt Data::Password::Common DBD::Pg DBI Digest::SHA1 Exporter::Easy File::Slurp indirect JSON Math::Random::MT Method::Signatures::Simple Moose Readonly Statistics::Descriptive Task::Plack Term::ReadLine Text::Diff Text::Template`
+
+###Directories
+
+Ensure the log directories are made. If you're running the default installation and *about to deploy* with 
+```bash
+perl deploy.pl www-devel
+```
+then first run: 
+```bash
+mkdir logs
+mkdir www-devel
+mkdir www-devel/logs
+mkdir www-devel/data/log
+```
+
+###DB secrets table
+Generates the insert: 
+```bash
+perl -e "printf qq(insert into secret (secret, shared_iv) values ('\\x%x%x'::bytea, '\\x%x'::bytea);), map { rand 2**32 } 0..2"
+```
+
+###Map population 
+
+```SQL
+INSERT INTO	map_variant (id, terrain) 
+	VALUES	('95a66999127893f5925a5f591d54f8bcb9a670e6', 'E brown x brown black yellow x gray green red blue yellow blue E red yellow x blue gray red x x x yellow brown black gray E green black x x x brown green yellow x x x x E yellow gray green yellow black x blue red brown x green blue green E x x brown x x red black green gray x brown black E green red x x green x x x brown blue x gray red E gray x yellow gray blue red green x red gray x black E black blue x black brown gray blue x yellow black x red blue E gray green x red yellow black yellow x blue brown x brown E'), 
+			('be8f6ebf549404d015547152d5f2a1906ae8dd90', 'brown gray green blue brown red brown black red blue green red black E yellow x x yellow black x x yellow green x x yellow E x x black x gray x green x black x red x x E green blue yellow x x red blue x red x gray brown E black brown red blue yellow brown green yellow x x green black red E gray green x x black gray x x x brown gray yellow E x x x gray x red x green x yellow black blue brown E yellow blue brown x x x blue black x gray brown red E blue black gray blue red green yellow brown gray x blue green gray E');
+```
+Alternatively, lodev formats: 
+```
+U,S,G,B,U,R,U,K,R,B,G,R,K;
+Y,I,I,Y,K,I,I,Y,G,I,I,Y;
+I,I,K,I,S,I,G,I,K,I,R,I,I;
+G,B,Y,I,I,R,B,I,R,I,S,U;
+K,U,R,B,Y,U,G,Y,I,I,G,K,R;
+S,G,I,I,K,S,I,I,I,U,S,Y;
+I,I,I,S,I,R,I,G,I,Y,K,B,U;
+Y,B,U,I,I,I,B,K,I,S,U,R;
+B,K,S,B,R,G,Y,U,S,I,B,G,S;
+```
+```
+;
+U,I,U,K,Y,I,S,G,R,B,Y,B;
+R,Y,I,B,S,R,I,I,I,Y,U,K,S;
+G,K,I,I,I,U,G,Y,I,I,I,I;
+Y,S,G,Y,K,I,B,R,U,I,G,B,G;
+I,I,U,I,I,R,K,G,S,I,U,K;
+G,R,I,I,G,I,I,I,U,B,I,S,R;
+S,I,Y,S,B,R,G,I,R,S,I,K;
+K,B,I,K,U,S,B,I,Y,K,I,R,B;
+S,G,I,R,Y,K,Y,I,B,U,I,U;
+```
