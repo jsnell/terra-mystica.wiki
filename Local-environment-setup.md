@@ -63,3 +63,6 @@ S,I,Y,S,B,R,G,I,R,S,I,K;
 K,B,I,K,U,S,B,I,Y,K,I,R,B;
 S,G,I,R,Y,K,Y,I,B,U,I,U;
 ```
+
+###Admin user
+There are a few places where the username `jsnell` is given special permissions. After the server is up, remember to register that name first. You don't want to forget and have someone else register it down the line. 
