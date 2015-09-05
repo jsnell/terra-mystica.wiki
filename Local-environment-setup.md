@@ -2,12 +2,11 @@ This is not a step-by-step guide, but should shed some light along the way. `fas
 
 ###Software & versions: 
 
-* Postgres (9+ works)
+* Postgres (9+)
 * PCRE 8.37 <http://www.pcre.org/>
 * Apache 2.2
 * FastCGI 2.4.6 <http://fossies.org/linux/www/apache_httpd_modules/mod_fastcgi-2.4.6.tar.bz2> 
-  * This was harder to find than the others, and the link is 3rd party, so if anyone has a canonical link, please add here.
-* Perl (I'm using 5.20.2)
+* Perl 5+
 * cpan (realistically)
 * The following perl modules:
   * `Bytes::Random::Secure CGI::PSGI Clone Crypt::Blowfish Crypt::CBC Crypt::Eksblowfish::Bcrypt Data::Password::Common DBD::Pg DBI Digest::SHA1 Exporter::Easy File::Slurp indirect JSON Math::Random::MT Method::Signatures::Simple Moose Readonly Statistics::Descriptive Task::Plack Term::ReadLine Text::Diff Text::Template`
