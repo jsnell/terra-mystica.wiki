@@ -11,6 +11,10 @@ You'll need the following software in addition to the game itself. The site curr
 * The following perl modules from CPAN:
   * `Bytes::Random::Secure CGI::PSGI Clone Crypt::Blowfish Crypt::CBC Crypt::Eksblowfish::Bcrypt Data::Password::Common DBD::Pg DBI Digest::SHA1 Exporter::Easy File::Slurp indirect JSON Math::Random::MT Method::Signatures::Simple Moose Readonly Statistics::Descriptive Task::Plack Term::ReadLine Text::Diff Text::Template`
 
+### Deploying the source
+
+The site should not be served directly from the source directory. The script deploy.pl is used to copy it to www-devel, www-staging or www-prod. The www-devel directory will have symlinks (for instant reloading), the other two directories will have copies of the files that have been optimized for allowing more efficient caching.
+
 ### Directories
 
 Ensure the log directories are made. If you're running the default installation and *about to deploy* with 
@@ -24,6 +28,20 @@ mkdir www-devel
 mkdir www-devel/logs
 mkdir www-devel/data/log
 ```
+
+### Apache configuration
+
+See config/apache.conf for an example configuration. You'll need to edit some paths.
+
+### Site configuration
+
+Copy config/config-example.json, edit to taste, and make sure the TZ_CONFIG variable is initialized appropriately when running the app from the Apache configuration file.
+
+### DB schema setup
+
+Create a database named terra-mystica, and make sure you grant access to it for the user that the app is running as.
+
+Execute the SQL statements from schema/schema.sql to initialize the database with the correct schema.
 
 ### DB secrets table
 
@@ -66,7 +84,3 @@ S,I,Y,S,B,R,G,I,R,S,I,K;
 K,B,I,K,U,S,B,I,Y,K,I,R,B;
 S,G,I,R,Y,K,Y,I,B,U,I,U;
 ```
-
-### Admin user
-
-There are a few places where the username `jsnell` is given special permissions. After the server is up, remember to register that name first. You don't want to forget and have someone else register it down the line. 
