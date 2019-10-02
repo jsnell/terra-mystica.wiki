@@ -1,17 +1,17 @@
-This is not a step-by-step guide, but should shed some light along the way. `fast_cgi` doesn't work with Apache 2.4, and PCRE2 doesn't work with Apache 2.2. So it's Apache 2.2 & PCRE1. 
+This is not a step-by-step guide, but should shed some light along the way.
 
-###Software & versions: 
+### Software & versions: 
 
-* Postgres (9+)
-* PCRE 8.37 <http://www.pcre.org/>
-* Apache 2.2
-* FastCGI 2.4.6 <http://fossies.org/linux/www/apache_httpd_modules/mod_fastcgi-2.4.6.tar.bz2> 
-* Perl 5+
-* cpan (realistically)
-* The following perl modules:
+You'll need the following software in addition to the game itself. The site currently runs on a Debian 9 installation, with a definitely working combination of .deb versions in parenthesis.
+
+* Postgres 9 (postgresql-9.6 9.6.15-0+deb9u1)
+* Apache 2.4 (apache2 2.4.25-3+deb)
+* FastCGI 2.4.7 (libapache2-mod-fastcgi 2.4.7~0910052141-1.1+deb8u1)
+* Perl 5.18+ (perl 5.24.1-3+deb)
+* The following perl modules from CPAN:
   * `Bytes::Random::Secure CGI::PSGI Clone Crypt::Blowfish Crypt::CBC Crypt::Eksblowfish::Bcrypt Data::Password::Common DBD::Pg DBI Digest::SHA1 Exporter::Easy File::Slurp indirect JSON Math::Random::MT Method::Signatures::Simple Moose Readonly Statistics::Descriptive Task::Plack Term::ReadLine Text::Diff Text::Template`
 
-###Directories
+### Directories
 
 Ensure the log directories are made. If you're running the default installation and *about to deploy* with 
 ```bash
@@ -25,13 +25,17 @@ mkdir www-devel/logs
 mkdir www-devel/data/log
 ```
 
-###DB secrets table
-Generates the insert: 
+### DB secrets table
+
+The following command generates an SQL statement to populate some encryption keys that need to be different on every installation of the site.
+
 ```bash
 perl -e "printf qq(insert into secret (secret, shared_iv) values ('\\x%x%x'::bytea, '\\x%x'::bytea);), map { rand 2**32 } 0..2"
 ```
 
-###Map population 
+### Map population 
+
+The following SQL statements initialize the map data in the database.
 
 ```SQL
 INSERT INTO	map_variant (id, terrain) 
@@ -63,5 +67,6 @@ K,B,I,K,U,S,B,I,Y,K,I,R,B;
 S,G,I,R,Y,K,Y,I,B,U,I,U;
 ```
 
-###Admin user
+### Admin user
+
 There are a few places where the username `jsnell` is given special permissions. After the server is up, remember to register that name first. You don't want to forget and have someone else register it down the line. 
